@@ -101,6 +101,8 @@ The apt_preference resource has been moved into chef-client in Chef 13.3.
 
 See <https://docs.chef.io/resource_apt_preference.html> for usage details
 
+Use [apt_deb822_source](documentation/apt_deb822_source.md) to configure a repository with its own Signed-By keyring.
+
 ### apt_repository
 
 The apt_repository resource has been moved into chef-client in Chef 12.9.

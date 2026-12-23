@@ -65,15 +65,22 @@ Unattended-Upgrade::Sender "<%= @sender %>";
 //    "always", "only-on-error" or "on-change"
 // If this is not set, then any legacy MailOnlyOnError (boolean) value
 // is used to chose between "only-on-error" and "on-change"
-//Unattended-Upgrade::MailReport "on-change";
+<% if @mail_report -%>
+Unattended-Upgrade::MailReport "<%= @mail_report %>";
+<% else -%>
 Unattended-Upgrade::MailOnlyOnError "<%= @mail_only_on_error ? 'true' : 'false' %>";
+<% end -%>
 
 // Remove unused automatically installed kernel-related packages
 // (kernel images, kernel headers and kernel version locked tools).
-//Unattended-Upgrade::Remove-Unused-Kernel-Packages "true";
+<% unless @remove_unused_kernel_packages.nil? -%>
+Unattended-Upgrade::Remove-Unused-Kernel-Packages "<%= @remove_unused_kernel_packages %>";
+<% end -%>
 
 // Do automatic removal of newly unused dependencies after the upgrade
-//Unattended-Upgrade::Remove-New-Unused-Dependencies "true";
+<% unless @remove_new_unused_dependencies.nil? -%>
+Unattended-Upgrade::Remove-New-Unused-Dependencies "<%= @remove_new_unused_dependencies %>";
+<% end -%>
 
 // Do automatic removal of unused packages after the upgrade
 // (equivalent to apt-get autoremove)
@@ -86,7 +93,9 @@ Unattended-Upgrade::Automatic-Reboot "<%= @automatic_reboot ? 'true' : 'false' %
 <% if @automatic_reboot -%>
 // Automatically reboot even if there are users currently logged in
 // when Unattended-Upgrade::Automatic-Reboot is set to true
-//Unattended-Upgrade::Automatic-Reboot-WithUsers "true";
+<% unless @automatic_reboot_with_users.nil? -%>
+Unattended-Upgrade::Automatic-Reboot-WithUsers "<%= @automatic_reboot_with_users %>";
+<% end -%>
 
 // If automatic reboot is enabled and needed, reboot at the specific
 // time instead of immediately
@@ -122,7 +131,9 @@ Unattended-Upgrade::OnlyOnACPower "<%= @only_on_ac_power ? 'true' : 'false' %>";
 
 // Download and install upgrades only on non-metered connection
 // (i.e. skip or gracefully stop updates on a metered connection)
-// Unattended-Upgrade::Skip-Updates-On-Metered-Connections "true";
+<% unless @skip_metered_connections.nil? -%>
+Unattended-Upgrade::Skip-Updates-On-Metered-Connections "<%= @skip_metered_connections %>";
+<% end -%>
 
 // Verbose logging
 // Unattended-Upgrade::Verbose "false";

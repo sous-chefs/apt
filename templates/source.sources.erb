@@ -1,0 +1,9 @@
+Types: <%= @repo.include_source ? 'deb deb-src' : 'deb' %>
+URIs: <%= @repo.uri %>
+Suites: <%= @repo.suites.uniq.join(' ') %>
+Components: <%= @repo.components.uniq.join(' ') %>
+<% unless @repo.architectures.empty? -%>
+Architectures: <%= @repo.architectures.uniq.join(' ') %>
+<% end -%>
+Signed-By: <%= @repo.signed_by %>
+Enabled: <%= @repo.enabled ? 'yes' : 'no' %>

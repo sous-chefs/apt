@@ -16,3 +16,13 @@ control 'apt-default-01' do
     it { should exist }
   end
 end
+
+describe file('/etc/apt/sources.list.d/vendor.sources') do
+  its('content') { should include 'Signed-By: /etc/apt/keyrings/vendor.gpg' }
+  its('content') { should include 'Enabled: no' }
+end
+
+describe command('apt-cache policy') do
+  its('exit_status') { should eq 0 }
+  its('stdout') { should_not include 'packages.example.org' }
+end
