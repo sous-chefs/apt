@@ -26,3 +26,12 @@ describe command('apt-cache policy') do
   its('exit_status') { should eq 0 }
   its('stdout') { should_not include 'packages.example.org' }
 end
+
+describe command('apt-config dump') do
+  its('exit_status') { should eq 0 }
+  its('stdout') { should include 'Acquire::Retries "3";' }
+  its('stdout') { should include 'Acquire::http::Timeout "60";' }
+  its('stdout') { should include 'Acquire::https::Timeout "60";' }
+  its('stdout') { should include 'Acquire::Queue-Mode "host";' }
+  its('stdout') { should include 'Acquire::PDiffs "false";' }
+end
