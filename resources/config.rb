@@ -17,10 +17,32 @@ property :force_confold, [true, false], default: false
 property :install_recommends, [true, false], default: true
 property :install_suggests, [true, false], default: false
 
+property :acquire_retries, Integer, callbacks: { 'must be nonnegative' => proc { |n| n >= 0 } }
+property :acquire_timeout, Integer, callbacks: { 'must be positive' => proc { |n| n > 0 } }
+property :acquire_ip_family, Symbol, equal_to: [:ipv4, :ipv6]
+property :acquire_queue_mode, Symbol, equal_to: [:host, :access]
+property :acquire_pdiffs, [true, false]
+
 default_action :create
 
 action :create do
   return unless apt_installed?
+
+  settings = {
+    'Retries' => new_resource.acquire_retries,
+    'http::Timeout' => new_resource.acquire_timeout,
+    'https::Timeout' => new_resource.acquire_timeout,
+    'ForceIPv4' => (true if new_resource.acquire_ip_family == :ipv4),
+    'ForceIPv6' => (true if new_resource.acquire_ip_family == :ipv6),
+    'Queue-Mode' => new_resource.acquire_queue_mode,
+    'PDiffs' => new_resource.acquire_pdiffs,
+  }.compact
+
+  file '/etc/apt/apt.conf.d/80chef-acquire' do
+    content settings.map { |key, value| %(Acquire::#{key} "#{value}";\n) }.join
+    mode '0644'
+    action settings.empty? ? :delete : :create
+  end
 
   if new_resource.compile_time_update
     apt_update 'compile time' do
@@ -79,7 +101,7 @@ action :delete do
     action :delete
   end
 
-  %w(/etc/apt/apt.conf.d/10dpkg-options /etc/apt/apt.conf.d/10recommends).each do |path|
+  %w(/etc/apt/apt.conf.d/10dpkg-options /etc/apt/apt.conf.d/10recommends /etc/apt/apt.conf.d/80chef-acquire).each do |path|
     file path do
       action :delete
     end
