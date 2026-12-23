@@ -8,6 +8,14 @@ Standardise files with files in sous-chefs/repo-management
 
 Standardise files with files in sous-chefs/repo-management
 
+## [8.1.0](https://github.com/sous-chefs/apt/compare/v8.0.0...v8.1.0) (2026-12-23)
+
+
+### Features
+
+* configure APT download behaviour ([#753](https://github.com/sous-chefs/apt/issues/753)) ([d5461ef](https://github.com/sous-chefs/apt/commit/d5461ef5e69a9642268975265f357c965356c126))
+* manage signed Deb822 sources and reconcile unattended upgrade settings ([#751](https://github.com/sous-chefs/apt/issues/751)) ([20eaec9](https://github.com/sous-chefs/apt/commit/20eaec97f59b6ccc429cbe67b3d96e393249a315))
+
 ## [8.0.0](https://github.com/sous-chefs/apt/compare/v7.7.0...v8.0.0) (2026-07-01)
 
 
