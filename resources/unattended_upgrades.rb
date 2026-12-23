@@ -15,6 +15,11 @@ property :minimal_steps, [true, false], default: false
 property :install_on_shutdown, [true, false], default: false
 property :mail, [String, nil]
 property :sender, [String, nil]
+property :mail_report, String, equal_to: %w(always only-on-error on-change)
+property :remove_unused_kernel_packages, [true, false]
+property :remove_new_unused_dependencies, [true, false]
+property :automatic_reboot_with_users, [true, false]
+property :skip_metered_connections, [true, false]
 property :mail_only_on_error, [true, false], default: true
 property :remove_unused_dependencies, [true, false], default: false
 property :automatic_reboot, [true, false], default: false
@@ -33,6 +38,7 @@ action :create do
     owner 'root'
     group 'root'
     mode '0755'
+    recursive true
   end
 
   template '/var/cache/local/preseeding/unattended-upgrades.seed' do
@@ -43,13 +49,12 @@ action :create do
     mode '0600'
     variables(enable: new_resource.enable)
     sensitive true
-    notifies :run, 'execute[preseed unattended-upgrades]', :immediately
   end
 
   execute 'preseed unattended-upgrades' do
     command 'debconf-set-selections /var/cache/local/preseeding/unattended-upgrades.seed'
     sensitive true
-    action :nothing
+    not_if "echo 'GET unattended-upgrades/enable_auto_updates' | debconf-communicate unattended-upgrades | grep -qx '0 #{new_resource.enable}'"
   end
 
   package 'unattended-upgrades' do
@@ -88,6 +93,11 @@ action :create do
       minimal_steps: new_resource.minimal_steps,
       install_on_shutdown: new_resource.install_on_shutdown,
       mail: new_resource.mail,
+      mail_report: new_resource.mail_report,
+      remove_unused_kernel_packages: new_resource.remove_unused_kernel_packages,
+      remove_new_unused_dependencies: new_resource.remove_new_unused_dependencies,
+      automatic_reboot_with_users: new_resource.automatic_reboot_with_users,
+      skip_metered_connections: new_resource.skip_metered_connections,
       sender: new_resource.sender,
       mail_only_on_error: new_resource.mail_only_on_error,
       remove_unused_dependencies: new_resource.remove_unused_dependencies,

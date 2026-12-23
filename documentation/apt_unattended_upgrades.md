@@ -43,3 +43,17 @@ apt_unattended_upgrades 'default' do
   dpkg_options ['--force-confold']
 end
 ```
+
+## Existing installations and optional policies
+
+Each converge compares the live debconf setting with `enable` and corrects
+drift even on preinstalled systems with an unchanged seed file.
+
+Set `mail_report` to `always`, `only-on-error` or `on-change` to replace the
+legacy `mail_only_on_error` setting. The optional boolean controls below
+preserve package defaults when omitted.
+
+- `remove_unused_kernel_packages` controls old kernel cleanup.
+- `remove_new_unused_dependencies` applies to newly unused dependencies.
+- `automatic_reboot_with_users` applies only when automatic reboot is enabled.
+- `skip_metered_connections` controls whether upgrades skip metered networks.
